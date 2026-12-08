@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liquidity-intelligence-ai"
+version = "0.1.0"
+description = "Institutional Smart Money, order-flow and liquidity intelligence platform for crypto trading."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Liquidity Intelligence AI contributors" }]
+keywords = ["trading", "smart-money", "ict", "order-flow", "crypto", "market-structure", "research"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Finance",
+]
+
+dependencies = [
+    "fastapi>=0.115.0,<1.0",
+    "uvicorn[standard]>=0.30.0,<1.0",
+    "pydantic>=2.7.0,<3.0",
+    "httpx>=0.27.0,<1.0",
+    "websockets>=12.0,<18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.0",
+]
+all = [
+    "websockets>=12.0,<18.0",
+]
+
+[project.scripts]
+liquidity-intelligence-ai = "backend.main:main"
+
+[project.urls]
+Homepage = "https://github.com/abidsheraniabro-design/liquidity-intelligence-ai"
+Repository = "https://github.com/abidsheraniabro-design/liquidity-intelligence-ai"
+Issues = "https://github.com/abidsheraniabro-design/liquidity-intelligence-ai/issues"
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["backend"]

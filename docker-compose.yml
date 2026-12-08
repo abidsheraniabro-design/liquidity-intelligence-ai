@@ -1,0 +1,37 @@
+services:
+  liquidity-intelligence:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: liquidity-intelligence-ai:local
+    container_name: liquidity-intelligence-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      LIQUIDITY_HOST: 0.0.0.0
+      LIQUIDITY_PORT: 8000
+      LIQUIDITY_DATABASE_PATH: /data/liquidity.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - liquidity-data:/data
+    # Analysis only: no exchange credentials are required and no orders are placed.
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 6s
+      start_period: 40s
+      retries: 3
+
+volumes:
+  liquidity-data:

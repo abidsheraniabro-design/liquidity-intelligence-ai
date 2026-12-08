@@ -1,0 +1,47 @@
+name: Bug report
+description: Something is wrong or misleading
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste exchange credentials, webhook URLs or other secrets.
+        For security issues, follow SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the expected behaviour and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Start with ...
+        2. GET /api/...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: 0.1.0 or a commit SHA
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Python 3.12, Docker, Termux, OS...
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Output of /api/health and /api/version, plus logs with secrets redacted.
+      render: json
+  - type: input
+    id: market
+    attributes:
+      label: Exchange / symbol / timeframe
+      placeholder: binance BTCUSDT 4h

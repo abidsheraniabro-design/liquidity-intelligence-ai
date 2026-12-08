@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement that keeps the project honest
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project refuses fabricated data, closed-candle confirmation and
+        order execution. Requests that break those invariants will be declined.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What research question is currently hard to answer?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the rule, data source or UI change. Prefer explicit formulas.
+    validations:
+      required: true
+  - type: textarea
+    id: honesty
+    attributes:
+      label: Data honesty
+      description: What happens when the required data is missing? How will the UI say so?
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Invariants
+      options:
+        - label: Uses closed candles for confirmation and keeps 4H primary
+          required: true
+        - label: Does not invent market data or promise accuracy
+          required: true
+        - label: Does not add order execution
+          required: true
