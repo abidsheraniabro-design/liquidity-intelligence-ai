@@ -101,6 +101,15 @@ uvicorn backend.main:app --host 0.0.0.0 --port 8000
 pytest            # 70 tests, no network required
 ```
 
+For a live end-to-end check against the exchange (network required; starts a
+temporary server and exercises every endpoint plus the WebSocket):
+
+```bash
+python scripts/smoke_test.py
+# or against a server that is already running:
+python scripts/smoke_test.py --base-url http://127.0.0.1:8000
+```
+
 ## Configuration
 
 All variables live in `.env.example`; the `LIQUIDITY_` prefix is used for engine settings.

@@ -1,4 +1,4 @@
-.PHONY: help install dev test run backtest docker docker-run clean
+.PHONY: help install dev test run backtest smoke docker docker-run clean
 
 help:
 	@echo "Targets:"
@@ -7,6 +7,7 @@ help:
 	@echo "  test       run the pytest suite (no network needed)"
 	@echo "  run        run the API + dashboard on :8000"
 	@echo "  backtest   CLI backtest (SYMBOL=BTCUSDT BARS=2000)"
+	@echo "  smoke      live end-to-end API/WebSocket check (network)"
 	@echo "  docker     build the container image"
 	@echo "  docker-run run it with docker compose"
 	@echo "  clean      remove caches and local audit data"
@@ -27,6 +28,9 @@ SYMBOL ?= BTCUSDT
 BARS ?= 2000
 backtest:
 	python scripts/backtest.py --symbol $(SYMBOL) --bars $(BARS)
+
+smoke:
+	python scripts/smoke_test.py --symbol $(SYMBOL)
 
 docker:
 	docker build -t liquidity-intelligence-ai:local .

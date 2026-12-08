@@ -35,6 +35,8 @@ First public release.
   chart with structure markers and plan lines, trade plan, checklist, L2 ladder,
   flow, multi-timeframe context, event feed and backtest panel.
 - Dockerfile, Compose stack, Makefile, CI workflow, 70 deterministic tests.
+- Live HTTP/WebSocket smoke test (`scripts/smoke_test.py`) covering every
+  endpoint, static assets and the snapshot-first protocol.
 - Docs: architecture, methodology, API, risk, data honesty, deployment.
 
 ### Security
